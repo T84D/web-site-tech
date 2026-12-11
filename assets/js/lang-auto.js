@@ -38,7 +38,7 @@
         if (!menu || !translatedPages.test(fileName)) return;
 
         var translatedFile = fileName === 'index.html' ? 'index.html' : fileName;
-        var linkPath = inEn ? '../' + translatedFile : 'en/' + translatedFile;
+        var linkPath = inEn ? '../fr/' + translatedFile : '../en/' + translatedFile;
 
         var item = document.createElement('li');
         var link = document.createElement('a');
