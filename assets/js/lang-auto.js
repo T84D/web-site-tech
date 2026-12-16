@@ -1,6 +1,8 @@
 (function () {
     var path = (window.location.pathname || '').replace(/\\/g, '/');
     var inEn = /\/en(\/|$)/i.test(path);
+    var inFr = /\/fr(\/|$)/i.test(path);
+    var inRoot = !inEn && !inFr;
 
     var segments = path.split('/');
     var last = segments[segments.length - 1];
@@ -38,7 +40,12 @@
         if (!menu || !translatedPages.test(fileName)) return;
 
         var translatedFile = fileName === 'index.html' ? 'index.html' : fileName;
-        var linkPath = inEn ? '../fr/' + translatedFile : '../en/' + translatedFile;
+        var linkPath;
+        if (inRoot) {
+            linkPath = 'pages/en/' + translatedFile;
+        } else {
+            linkPath = inEn ? '../fr/' + translatedFile : '../en/' + translatedFile;
+        }
 
         var item = document.createElement('li');
         var link = document.createElement('a');
